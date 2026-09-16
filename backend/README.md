@@ -1,11 +1,27 @@
-# FastAPI hello-world (Docker)
+# FastAPI and PostgreSQL (Docker)
 
-This folder contains a minimal FastAPI app and Docker configuration to run a `hello world` endpoint.
+This folder contains a FastAPI app backed by PostgreSQL. It currently stores users with an `id` and `name`.
 
-Run with Docker Compose (macOS):
+Start the API and database from the project root:
 
 ```bash
 docker compose up --build
 ```
 
-Then open http://localhost:8000/ and you should see {"hello":"world"}.
+Create a user:
+
+```bash
+curl -X POST http://localhost:8000/users \\
+	-H 'Content-Type: application/json' \\
+	-d '{"name":"Alex"}'
+```
+
+List users:
+
+```bash
+curl http://localhost:8000/users
+```
+
+The API documentation is available at http://localhost:8000/docs.
+
+PostgreSQL data is stored in the `postgres_data` Docker volume. `docker compose down` keeps the data; `docker compose down -v` deletes it.
